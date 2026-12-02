@@ -12,6 +12,7 @@ REPO = "Nuvio-Ultimate-FR"
 BASE = f"https://raw.githubusercontent.com/{OWNER}/{REPO}/main/assets"
 W,H=960,540
 CATS=[
+ ("actuellement-au-cinema","Actuellement au cinéma",("ACTUELLEMENT","AU CINÉMA"),(202,62,95),"FILM","CINÉ"),
  ("films-recents","Films récents",("FILMS","RÉCENTS"),(37,124,238),"FILM","2026"),
  ("series-recentes","Séries récentes",("SÉRIES","RÉCENTES"),(141,87,244),"SÉRIE","NEW"),
  ("tendances","Populaires",("POPULAIRES",),(239,83,125),"TOP","TREND"),
@@ -94,6 +95,9 @@ def build_collection():
     recent={"voteCountGte":10,"primaryReleaseDateLte":"2026-11-24"}
     recent_tv={"voteCountGte":10,"firstAirDateLte":"2026-11-24"}
     folders=[
+        folder("actuellement-au-cinema","Actuellement au cinéma",[
+            {"provider":"addon","addonId":"aio-metadata","type":"Movie","catalogId":"mdblist.142653"}
+        ]),
         folder("films-recents","Films récents",[source("tmdb","Derniers films","MOVIE","primary_release_date.desc",recent)]),
         folder("series-recentes","Séries récentes",[source("tmdb","Dernières séries","TV","first_air_date.desc",recent_tv)]),
         folder("tendances","Populaires",[source("tmdb","Films","MOVIE","popularity.desc"),source("tmdb","Séries","TV","popularity.desc")]),

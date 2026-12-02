@@ -9,6 +9,25 @@
     "showAllTab": true,
     "folders": [
       {
+        "id": "actuellement-au-cinema",
+        "title": "Actuellement au cinéma",
+        "tileShape": "LANDSCAPE",
+        "hideTitle": false,
+        "focusGifEnabled": true,
+        "focusGlowEnabled": true,
+        "coverImageUrl": "https://raw.githubusercontent.com/quentinhlxx/Nuvio-Ultimate-FR/main/assets/actuellement-au-cinema.jpg",
+        "focusGifUrl": "https://raw.githubusercontent.com/quentinhlxx/Nuvio-Ultimate-FR/main/assets/actuellement-au-cinema.gif",
+        "heroBackdropUrl": "https://raw.githubusercontent.com/quentinhlxx/Nuvio-Ultimate-FR/main/assets/actuellement-au-cinema-fond.jpg",
+        "sources": [
+          {
+            "provider": "addon",
+            "addonId": "aio-metadata",
+            "type": "Movie",
+            "catalogId": "mdblist.142653"
+          }
+        ]
+      },
+      {
         "id": "films-recents",
         "title": "Films récents",
         "tileShape": "LANDSCAPE",
