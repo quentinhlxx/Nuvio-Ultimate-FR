@@ -96,7 +96,13 @@ def build_collection():
     recent_tv={"voteCountGte":10,"firstAirDateLte":"2026-11-24"}
     folders=[
         folder("actuellement-au-cinema","Actuellement au cinéma",[
-            {"provider":"addon","addonId":"aio-metadata","type":"Movie","catalogId":"mdblist.142653"}
+            {
+                "provider": "addon",
+                "addonId": "com.xnzx07.catalogue-fr",
+                "type": "movie",
+                "catalogId": "films-cinema",
+                "genre": "En ce moment",
+            }
         ]),
         folder("films-recents","Films récents",[source("tmdb","Derniers films","MOVIE","primary_release_date.desc",recent)]),
         folder("series-recentes","Séries récentes",[source("tmdb","Dernières séries","TV","first_air_date.desc",recent_tv)]),

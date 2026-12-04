@@ -21,9 +21,10 @@
         "sources": [
           {
             "provider": "addon",
-            "addonId": "aio-metadata",
-            "type": "Movie",
-            "catalogId": "mdblist.142653"
+            "addonId": "com.xnzx07.catalogue-fr",
+            "type": "movie",
+            "catalogId": "films-cinema",
+            "genre": "En ce moment"
           }
         ]
       },
