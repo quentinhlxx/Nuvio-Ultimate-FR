@@ -173,7 +173,7 @@
       },
       {
         "id": "marvel-chronologie",
-        "title": "Marvel — Ordre chronologique",
+        "title": "Marvel — Ordre des sorties",
         "tileShape": "LANDSCAPE",
         "hideTitle": false,
         "focusGifEnabled": true,
@@ -184,9 +184,9 @@
         "sources": [
           {
             "provider": "addon",
-            "addonId": "aio-metadata",
-            "type": "Movie",
-            "catalogId": "mdblist.197831"
+            "addonId": "fr.nuvio.ultimate.marvel",
+            "type": "movie",
+            "catalogId": "marvel-sorties"
           }
         ]
       }

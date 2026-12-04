@@ -18,7 +18,7 @@ CATS=[
  ("tendances","Populaires",("POPULAIRES",),(239,83,125),"TOP","TREND"),
  ("incontournables","Les mieux notés",("LES MIEUX","NOTÉS"),(236,177,71),"TOP","9.8"),
  ("france","Films et séries français",("FILMS ET SÉRIES","FRANÇAIS"),(54,125,224),"FR","CINÉ"),
- ("marvel-chronologie","Marvel — Ordre chronologique",("MARVEL","CHRONOLOGIE"),(222,62,71),"MCU","∞"),
+ ("marvel-chronologie","Marvel — Ordre des sorties",("MARVEL","CHRONOLOGIE"),(222,62,71),"MCU","∞"),
 ]
 def font(size,bold=True):
     names=["/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf","/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"] if bold else ["/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"]
@@ -109,7 +109,9 @@ def build_collection():
         folder("tendances","Populaires",[source("tmdb","Films","MOVIE","popularity.desc"),source("tmdb","Séries","TV","popularity.desc")]),
         folder("incontournables","Les mieux notés",[source("tmdb","Films","MOVIE","vote_average.desc",{"voteCountGte":1000}),source("tmdb","Séries","TV","vote_average.desc",{"voteCountGte":500})]),
         folder("france","Films et séries français",[source("tmdb","Films","MOVIE","popularity.desc",{"withOriginalLanguage":"fr"}),source("tmdb","Séries","TV","popularity.desc",{"withOriginalLanguage":"fr"})]),
-        folder("marvel-chronologie","Marvel — Ordre chronologique",[{"provider":"addon","addonId":"aio-metadata","type":"Movie","catalogId":"mdblist.197831"}])
+        folder("marvel-chronologie","Marvel — Ordre des sorties",[
+            {"provider": "addon", "addonId": "fr.nuvio.ultimate.marvel", "type": "movie", "catalogId": "marvel-sorties"}
+        ])
     ]
     custom={"id":"ultimate-fr","title":"Nuvio Ultimate FR","hideTitle":False,
             "pinToTop":True,"focusGlowEnabled":True,"viewMode":"TABBED_GRID",
