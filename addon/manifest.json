@@ -1,15 +1,15 @@
 {
   "id": "fr.nuvio.ultimate.marvel",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": "Nuvio Ultimate FR — Marvel",
-  "description": "Films Marvel classés du plus ancien au plus récent par date de sortie.",
+  "description": "Films et courts-métrages Marvel dans l’ordre narratif du MCU.",
   "types": ["movie"],
   "resources": ["catalog"],
   "catalogs": [
     {
       "type": "movie",
       "id": "marvel-sorties",
-      "name": "Marvel — Ordre des sorties",
+      "name": "Marvel — Ordre narratif",
       "showInHome": false
     }
   ]

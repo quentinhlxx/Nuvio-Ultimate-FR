@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Marvel addon catalog from the original list and Catalogue FR dates."""
+"""Build the Marvel addon catalog in MCU story order."""
 
 import json
 from concurrent.futures import ThreadPoolExecutor
@@ -9,12 +9,58 @@ from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-LIST_URL = (
-    "https://mdblist.com/lists/rip/"
-    "marvel-cinematic-universe-mcu-in-universe-chronological-order/json/"
-)
 METADATA_URL = "https://nuvio-assets.xnzxflix.workers.dev/meta/movie"
 CATALOG = ROOT / "addon/catalog/movie/marvel-sorties.json"
+
+# MCU Complete Timeline, restricted to the films and specials in the original folder.
+# https://www.marvel.com/articles/movies/mcu-timeline-order-disney-plus
+MARVEL_TIMELINE = (
+    "tt0458339",  # Captain America: The First Avenger
+    "tt3067038",  # Agent Carter
+    "tt4154664",  # Captain Marvel
+    "tt0371746",  # Iron Man
+    "tt1228705",  # Iron Man 2
+    "tt0800080",  # The Incredible Hulk
+    "tt2011109",  # A Funny Thing Happened on the Way to Thor's Hammer
+    "tt0800369",  # Thor
+    "tt2011118",  # The Consultant
+    "tt0848228",  # The Avengers
+    "tt2247732",  # Item 47
+    "tt1981115",  # Thor: The Dark World
+    "tt1300854",  # Iron Man 3
+    "tt3438640",  # All Hail the King
+    "tt1843866",  # Captain America: The Winter Soldier
+    "tt2015381",  # Guardians of the Galaxy
+    "tt3896198",  # Guardians of the Galaxy Vol. 2
+    "tt2395427",  # Avengers: Age of Ultron
+    "tt0478970",  # Ant-Man
+    "tt3498820",  # Captain America: Civil War
+    "tt3480822",  # Black Widow
+    "tt1825683",  # Black Panther
+    "tt2250912",  # Spider-Man: Homecoming
+    "tt1211837",  # Doctor Strange
+    "tt3501632",  # Thor: Ragnarok
+    "tt5095030",  # Ant-Man and the Wasp
+    "tt4154756",  # Avengers: Infinity War
+    "tt4154796",  # Avengers: Endgame
+    "tt9376612",  # Shang-Chi and the Legend of the Ten Rings
+    "tt6320628",  # Spider-Man: Far From Home
+    "tt9032400",  # Eternals
+    "tt10872600",  # Spider-Man: No Way Home
+    "tt9419884",  # Doctor Strange in the Multiverse of Madness
+    "tt9114286",  # Black Panther: Wakanda Forever
+    "tt10648342",  # Thor: Love and Thunder
+    "tt13623136",  # The Guardians of the Galaxy Holiday Special
+    "tt10954600",  # Ant-Man and the Wasp: Quantumania
+    "tt6791350",  # Guardians of the Galaxy Vol. 3
+    "tt10676048",  # The Marvels
+    "tt6263850",  # Deadpool & Wolverine
+    "tt14513804",  # Captain America: Brave New World
+    "tt20969586",  # Thunderbolts*
+    "tt10676052",  # The Fantastic Four: First Steps
+    "tt36042156",  # The Punisher: One Last Kill
+    "tt22084616",  # Spider-Man: Brand New Day, placed using Sony's story synopsis
+)
 
 
 def fetch_json(url):
@@ -23,8 +69,7 @@ def fetch_json(url):
         return json.load(response)
 
 
-def catalog_item(entry):
-    movie_id = entry.get("imdb_id") or f"tmdb:{entry['id']}"
+def catalog_item(movie_id):
     metadata = fetch_json(f"{METADATA_URL}/{quote(movie_id)}.json")["meta"]
     premiered = date.fromisoformat(metadata["released"][:10])
     item = {
@@ -36,24 +81,17 @@ def catalog_item(entry):
     }
     if metadata.get("poster"):
         item["poster"] = metadata["poster"]
-    return premiered, item
+    return item
 
 
 def main():
-    titles = [entry for entry in fetch_json(LIST_URL) if entry["mediatype"] == "movie"]
-    if not titles:
-        raise ValueError("The Marvel list returned no movies.")
+    if len(set(MARVEL_TIMELINE)) != len(MARVEL_TIMELINE):
+        raise ValueError("The Marvel timeline contains duplicate movie IDs.")
 
     with ThreadPoolExecutor(max_workers=5) as pool:
-        dated_movies = list(pool.map(catalog_item, titles))
-
-    dated_movies.sort(key=lambda result: result[0])
-    items = [item for _, item in dated_movies]
-    if len({item["id"] for item in items}) != len(items):
-        raise ValueError("The Marvel list returned duplicate movie IDs.")
-
+        items = list(pool.map(catalog_item, MARVEL_TIMELINE))
     CATALOG.write_text(json.dumps({"metas": items}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"{len(items)} films classés par date de sortie.")
+    print(f"{len(items)} films dans l’ordre narratif du MCU.")
 
 
 if __name__ == "__main__":
